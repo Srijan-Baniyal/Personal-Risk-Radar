@@ -103,64 +103,46 @@ st.markdown(
         --shadow-risk-low: 0 2px 8px rgba(76, 175, 80, 0.15);
     }
     
-    /* Dark Theme */
+    /* Dark Theme — via OS preference (primary mechanism Streamlit uses) */
     @media (prefers-color-scheme: dark) {
         :root {
-            /* Primary Colors */
             --color-primary: #667eea;
             --color-primary-light: #9fa8da;
             --color-secondary: #764ba2;
-            
-            /* Risk Colors */
             --color-risk-high: #f44336;
             --color-risk-high-bg: rgba(244, 67, 54, 0.15);
             --color-risk-medium: #ff9800;
             --color-risk-medium-bg: rgba(255, 152, 0, 0.15);
             --color-risk-low: #4caf50;
             --color-risk-low-bg: rgba(76, 175, 80, 0.15);
-            
-            /* Text Colors */
             --color-text-primary: #fafafa;
             --color-text-secondary: #e0e0e0;
             --color-text-muted: #888888;
-            
-            /* Background Colors */
             --color-bg-primary: #1a1a2e;
             --color-bg-secondary: #16213e;
             --color-bg-card: rgba(255, 255, 255, 0.05);
             --color-bg-sidebar-start: #1a1a2e;
             --color-bg-sidebar-end: #16213e;
-            
-            /* Box Colors */
             --color-info-bg: rgba(33, 150, 243, 0.15);
             --color-info-border: #2196f3;
             --color-info-heading: #64b5f6;
             --color-info-text: #e0e0e0;
-            
             --color-success-bg: rgba(76, 175, 80, 0.15);
             --color-success-border: #4caf50;
             --color-success-heading: #81c784;
             --color-success-text: #e0e0e0;
-            
             --color-warning-bg: rgba(255, 152, 0, 0.15);
             --color-warning-border: #ff9800;
             --color-warning-heading: #ffb74d;
             --color-warning-text: #e0e0e0;
-            
-            /* Card Colors */
             --color-feature-bg: rgba(102, 126, 234, 0.1);
             --color-feature-border: rgba(102, 126, 234, 0.3);
             --color-feature-heading: #9fa8da;
             --color-feature-text: #e0e0e0;
-            
             --color-concept-bg: rgba(102, 126, 234, 0.1);
             --color-concept-text: #e0e0e0;
-            
-            /* Footer */
             --color-footer-text: #888888;
             --color-footer-border: rgba(255, 255, 255, 0.1);
-            
-            /* Shadows */
             --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
             --shadow-card-hover: 0 8px 24px rgba(102, 126, 234, 0.2);
             --shadow-risk-high: 0 2px 8px rgba(244, 67, 54, 0.2);
@@ -187,7 +169,7 @@ st.markdown(
         border-left: 5px solid var(--color-risk-high); 
         margin-bottom: 12px;
         box-shadow: var(--shadow-risk-high);
-        color: var(--color-text-primary);
+        color: var(--text-color);
     }
     .risk-medium { 
         background-color: var(--color-risk-medium-bg); 
@@ -196,7 +178,7 @@ st.markdown(
         border-left: 5px solid var(--color-risk-medium); 
         margin-bottom: 12px;
         box-shadow: var(--shadow-risk-medium);
-        color: var(--color-text-primary);
+        color: var(--text-color);
     }
     .risk-low { 
         background-color: var(--color-risk-low-bg); 
@@ -205,7 +187,7 @@ st.markdown(
         border-left: 5px solid var(--color-risk-low); 
         margin-bottom: 12px;
         box-shadow: var(--shadow-risk-low);
-        color: var(--color-text-primary);
+        color: var(--text-color);
     }
     
     /* ═══════════════════════════════════════════════════════════════════════
@@ -231,17 +213,20 @@ st.markdown(
        SIDEBAR STYLING
        ═══════════════════════════════════════════════════════════════════════ */
     
+    /* Sidebar uses Streamlit's own --secondary-background-color so it correctly
+       tracks Streamlit's light/dark toggle, not just the OS preference. */
     [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, var(--color-bg-sidebar-start) 0%, var(--color-bg-sidebar-end) 100%);
+        background: var(--secondary-background-color) !important;
     }
     [data-testid="stSidebar"] .stMarkdown h1,
     [data-testid="stSidebar"] .stMarkdown h2,
     [data-testid="stSidebar"] .stMarkdown h3 {
-        color: var(--color-text-primary) !important;
+        color: var(--text-color) !important;
     }
     [data-testid="stSidebar"] .stMarkdown p,
     [data-testid="stSidebar"] .stMarkdown span {
-        color: var(--color-text-secondary) !important;
+        color: var(--text-color) !important;
+        opacity: 0.8;
     }
     
     /* ═══════════════════════════════════════════════════════════════════════
@@ -268,16 +253,20 @@ st.markdown(
        INFO, SUCCESS, WARNING BOXES
        ═══════════════════════════════════════════════════════════════════════ */
     
+    /* For info/success/warning boxes we use Streamlit's native --text-color for
+       body text. This variable is managed by Streamlit itself and correctly
+       resolves to dark in Streamlit light mode and light in dark mode,
+       regardless of what the OS preference is. */
     .info-box {
         background: var(--color-info-bg);
         border-radius: 12px;
         padding: 20px;
         border-left: 4px solid var(--color-info-border);
         margin: 16px 0;
-        color: var(--color-info-text);
+        color: var(--text-color);
     }
     .info-box h3, .info-box h4 { color: var(--color-info-heading) !important; }
-    .info-box p { color: var(--color-info-text) !important; }
+    .info-box p { color: var(--text-color) !important; }
     
     .success-box {
         background: var(--color-success-bg);
@@ -285,10 +274,10 @@ st.markdown(
         padding: 20px;
         border-left: 4px solid var(--color-success-border);
         margin: 16px 0;
-        color: var(--color-success-text);
+        color: var(--text-color);
     }
     .success-box h3, .success-box h4 { color: var(--color-success-heading) !important; }
-    .success-box p, .success-box li { color: var(--color-success-text) !important; }
+    .success-box p, .success-box li { color: var(--text-color) !important; }
     
     .warning-box {
         background: var(--color-warning-bg);
@@ -296,10 +285,10 @@ st.markdown(
         padding: 20px;
         border-left: 4px solid var(--color-warning-border);
         margin: 16px 0;
-        color: var(--color-warning-text);
+        color: var(--text-color);
     }
     .warning-box h3, .warning-box h4 { color: var(--color-warning-heading) !important; }
-    .warning-box p, .warning-box li { color: var(--color-warning-text) !important; }
+    .warning-box p, .warning-box li { color: var(--text-color) !important; }
     
     /* ═══════════════════════════════════════════════════════════════════════
        SECTION HEADERS
@@ -326,7 +315,7 @@ st.markdown(
         border: 1px solid var(--color-feature-border);
         height: 100%;
         transition: all 0.3s ease;
-        color: var(--color-text-primary);
+        color: var(--text-color);
     }
     .feature-card:hover {
         transform: translateY(-4px);
@@ -334,7 +323,7 @@ st.markdown(
         background: var(--color-feature-bg);
     }
     .feature-card h4 { color: var(--color-feature-heading) !important; }
-    .feature-card p { color: var(--color-feature-text) !important; }
+    .feature-card p { color: var(--text-color) !important; }
     
     .concept-card {
         background: var(--color-concept-bg);
@@ -342,9 +331,9 @@ st.markdown(
         padding: 20px;
         border-left: 4px solid var(--color-primary);
         margin: 12px 0;
-        color: var(--color-text-primary);
+        color: var(--text-color);
     }
-    .concept-card p { color: var(--color-concept-text) !important; }
+    .concept-card p { color: var(--text-color) !important; }
     
     /* ═══════════════════════════════════════════════════════════════════════
        FOOTER
@@ -803,7 +792,7 @@ if page == "📚 Documentation":
             <div class="concept-card">
             <h4 style="margin-top: 0;">How Risk Scores Are Calculated</h4>
             <p>The formula is transparent and deterministic:</p>
-            <pre style="background: #f5f5f5; padding: 12px; border-radius: 8px; overflow-x: auto;">
+            <pre style="background: var(--color-bg-secondary, #f5f5f5); color: var(--color-text-primary, #1a1a2e); padding: 12px; border-radius: 8px; overflow-x: auto; border: 1px solid rgba(102,126,234,0.15);">
 Risk Score = Effective Likelihood × Impact × Confidence
 
 Where:
