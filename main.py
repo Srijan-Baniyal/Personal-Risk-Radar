@@ -8,17 +8,36 @@ import plotly.express as px  # type: ignore[import-untyped]
 import plotly.graph_objects as go  # type: ignore[import-untyped]
 import streamlit as st
 
-from domain.models import (Assessment, Risk, RiskCategory, Signal,
-                           SignalDirection, SignalStrength, TimeHorizon)
+from domain.models import (
+    Assessment,
+    Risk,
+    RiskCategory,
+    Signal,
+    SignalDirection,
+    SignalStrength,
+    TimeHorizon,
+)
 from domain.scoring import assess_risk, calculate_risk_score
-from persistence.database import (AssessmentModel, RiskModel, SignalModel,
-                                  create_assessment, create_risk,
-                                  create_signal, delete_risk, delete_signal,
-                                  get_all_risks, get_all_risks_with_signals,
-                                  get_assessments_for_risk, get_db,
-                                  get_latest_assessments, get_risk,
-                                  get_signals_for_risk, init_db, update_risk,
-                                  update_signal)
+from persistence.database import (
+    AssessmentModel,
+    RiskModel,
+    SignalModel,
+    create_assessment,
+    create_risk,
+    create_signal,
+    delete_risk,
+    delete_signal,
+    get_all_risks,
+    get_all_risks_with_signals,
+    get_assessments_for_risk,
+    get_db,
+    get_latest_assessments,
+    get_risk,
+    get_signals_for_risk,
+    init_db,
+    update_risk,
+    update_signal,
+)
 
 # Initialize database
 init_db()
@@ -218,6 +237,12 @@ st.markdown(
     [data-testid="stSidebar"] {
         background: var(--secondary-background-color) !important;
     }
+    [data-testid="stSidebar"] > div:first-child {
+        background: var(--secondary-background-color) !important;
+    }
+    [data-testid="stSidebarContent"] {
+        background: var(--secondary-background-color) !important;
+    }
     [data-testid="stSidebar"] .stMarkdown h1,
     [data-testid="stSidebar"] .stMarkdown h2,
     [data-testid="stSidebar"] .stMarkdown h3 {
@@ -388,6 +413,65 @@ st.markdown(
         background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-risk-high));
         border-radius: 2px;
         margin: 24px 0;
+    }
+
+    /* Mobile sidebar: keep layout stable below 760px and use theme-aware glass panel styling. */
+    @media (max-width: 760px) {
+        [data-testid="stSidebar"] {
+            /* Soft themed overlay instead of harsh dark scrim */
+            background: radial-gradient(
+                circle at top left,
+                rgba(102, 126, 234, 0.40),
+                rgba(15, 23, 42, 0.80)
+            ) !important;
+            z-index: 1001 !important;
+        }
+        [data-testid="stSidebar"] > div:first-child,
+        [data-testid="stSidebarContent"] {
+            /* Match app theme rather than fixed dark color */
+            background: color-mix(
+                in srgb,
+                var(--secondary-background-color) 80%,
+                rgba(255, 255, 255, 0.08)
+            ) !important;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border-radius: 0 18px 18px 0;
+            box-shadow: var(--shadow-card-hover);
+            max-width: min(320px, 78vw);
+        }
+        [data-testid="stSidebar"][aria-expanded="false"] > div:first-child {
+            background: transparent !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+        [data-testid="stSidebar"] .block-container {
+            padding-top: 0.75rem !important;
+            padding-bottom: 1.25rem !important;
+        }
+        [data-testid="stSidebar"] .stMarkdown h1,
+        [data-testid="stSidebar"] .stMarkdown h2,
+        [data-testid="stSidebar"] .stMarkdown h3,
+        [data-testid="stSidebar"] .stMarkdown p,
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] .stRadio label {
+            line-height: 1.25 !important;
+        }
+        [data-testid="stSidebar"] .stRadio > div {
+            gap: 0.35rem !important;
+        }
+        [data-testid="stSidebar"] .stButton button {
+            min-height: 2.5rem !important;
+            font-size: 0.9rem !important;
+        }
+        /* Ensure main app content is still comfortably readable on very small screens */
+        [data-testid="stAppViewContainer"] .main .block-container {
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+        }
+        .gradient-divider {
+            margin: 14px 0;
+        }
     }
     </style>
     """,

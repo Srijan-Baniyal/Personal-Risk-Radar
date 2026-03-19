@@ -7,7 +7,7 @@
   "python.analysis.inlayHints.variableTypes": true,
   "python.analysis.inlayHints.callArgumentNames": "all",
   "python.analysis.inlayHints.pytestParameters": true,
-  "python.languageServer": "Pylance",
+  "python.languageServer": "None",
 
   // Editor settings for Python
   "[python]": {
